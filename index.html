@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة BEM | يوسف</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #333;
+        }
+
+        [data-theme="dark"] {
+            --card-bg: rgba(30, 30, 30, 0.9);
+            --text-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .social-link {
+            position: fixed;
+            top: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            transition: 0.3s;
+            backdrop-filter: blur(3px);
+        }
+        
+        .tiktok { right: 15px; }
+        .instagram { left: 15px; }
+
+        .controls { margin-top: 80px; width: 90%; max-width: 600px; display: flex; gap: 10px; }
+        #searchBar { flex-grow: 1; padding: 12px 20px; border-radius: 25px; border: none; outline: none; font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .theme-toggle { padding: 10px 20px; cursor: pointer; border: none; border-radius: 25px; background: #333; color: white; }
+
+        .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 90%; max-width: 1100px; margin-top: 40px; padding-bottom: 50px; }
+        .card { background-color: var(--card-bg); padding: 30px 10px; text-align: center; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); cursor: pointer; transition: 0.4s; backdrop-filter: blur(5px); border-top: 6px solid #ccc; }
+        .card:hover { transform: translateY(-10px); }
+
+        /* ألوان المواد */
+        .arabic { border-color: #2ed573; } .math { border-color: #ff4757; }
+        .physics { border-color: #5352ed; } .science { border-color: #20bf6b; }
+        .history { border-color: #ffa502; } .geo { border-color: #1e90ff; }
+        .islamic { border-color: #2f3542; } .civics { border-color: #eccc68; }
+        .english { border-color: #70a1ff; } .french { border-color: #ff6b81; }
+
+        #viewer {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.96); color: white;
+            flex-direction: column; align-items: center;
+            z-index: 2000; overflow-y: auto; padding-top: 20px;
+        }
+
+        .close-btn {
+            position: sticky; top: 10px; padding: 10px 30px;
+            background: #ff4757; border: none; color: white;
+            cursor: pointer; border-radius: 25px; font-size: 18px;
+            z-index: 2001; margin-bottom: 20px;
+        }
+
+        #images-container { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-bottom: 50px; }
+        #images-container img { width: 90%; max-width: 800px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+
+        @media (max-width: 900px) { .container { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <a href="https://www.tiktok.com/@youcef_ka15" target="_blank" class="social-link tiktok">TikTok 📱</a>
+    <a href="https://www.instagram.com/youcef_ka15" target="_blank" class="social-link instagram">Instagram 📸</a>
+
+    <div class="controls">
+        <input type="text" id="searchBar" onkeyup="searchSubject()" placeholder="ابحث عن مادة...">
+        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </div>
+
+    <div class="container" id="subjectsContainer">
+        <div class="card arabic" onclick="openSubject('arabic')"><h3>اللغة العربية</h3></div>
+        <div class="card math" onclick="openSubject('math')"><h3>الرياضيات</h3></div>
+        <div class="card physics" onclick="openSubject('physics')"><h3>الفيزياء</h3></div>
+        <div class="card science" onclick="openSubject('science')"><h3>العلوم الطبيعية</h3></div>
+        <div class="card history" onclick="openSubject('history')"><h3>التاريخ</h3></div>
+        <div class="card geo" onclick="openSubject('geo')"><h3>الجغرافيا</h3></div>
+        <div class="card islamic" onclick="openSubject('islamic')"><h3>التربية الإسلامية</h3></div>
+        <div class="card civics" onclick="openSubject('civics')"><h3>التربية المدنية</h3></div>
+        <div class="card english" onclick="openSubject('english')"><h3>الإنجليزية</h3></div>
+        <div class="card french" onclick="openSubject('french')"><h3>الفرنسية</h3></div>
+    </div>
+
+    <div id="viewer">
+        <button class="close-btn" onclick="closeViewer()">إغلاق العرض ×</button>
+        <div id="images-container"></div>
+    </div>
+
+    <script>
+        function openSubject(subjectFolder) {
+            const container = document.getElementById('images-container');
+            container.innerHTML = '';
+            document.getElementById('viewer').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            // يقرأ الصور من مجلد subjects الموجود بجانب هذا الملف
+            for (let i = 1; i <= 10; i++) {
+                let img = document.createElement('img');
+                img.src = `./subjects/${subjectFolder}/page${i}.jpg`;
+                img.onerror = function() { this.style.display = 'none'; };
+                container.appendChild(img);
+            }
+        }
+
+        function closeViewer() {
+            document.getElementById('viewer').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function searchSubject() {
+            let input = document.getElementById('searchBar').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                cards[i].style.display = title.includes(input) ? "" : "none";
+            }
+        }
+
+        function toggleTheme() {
+            document.body.hasAttribute('data-theme') ? 
+                document.body.removeAttribute('data-theme') : 
+                document.body.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</body>
+</html>
